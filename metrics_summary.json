@@ -1,0 +1,59 @@
+{
+  "mae": 22.11880111694336,
+  "rmse": 29.34073487737707,
+  "r2": -0.479783296585083,
+  "pearson": -0.05027807700281174,
+  "samples": 210,
+  "device": "cuda",
+  "duration_sec": 38.105414299992844,
+  "splits": {
+    "train": [
+      "subject38",
+      "subject33",
+      "subject40",
+      "subject30",
+      "subject5",
+      "subject13",
+      "subject9",
+      "subject37",
+      "subject16",
+      "subject4",
+      "subject14",
+      "subject32",
+      "subject49",
+      "subject43",
+      "subject27",
+      "subject36",
+      "subject41",
+      "subject48",
+      "subject20",
+      "subject42",
+      "subject46",
+      "subject3",
+      "subject35",
+      "subject15",
+      "subject26",
+      "subject22",
+      "subject39",
+      "subject18",
+      "subject45",
+      "subject34",
+      "subject31",
+      "subject12"
+    ],
+    "val": [
+      "subject1",
+      "subject23",
+      "subject25",
+      "subject8"
+    ],
+    "test": [
+      "subject11",
+      "subject47",
+      "subject44",
+      "subject10",
+      "subject24",
+      "subject17"
+    ]
+  }
+}

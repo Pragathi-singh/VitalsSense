@@ -1,0 +1,94 @@
+# rPPG AI Healthcare System Configuration
+
+# Dataset Settings
+dataset:
+  path: "dataset/UBFC"
+  processed_path: "processed"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# Preprocessing Settings
+preprocessing:
+  window_size: 300  # frames
+  step_size: 50     # frames (overlap = 250)
+  target_fps: 30
+  face_detector: "mediapipe"
+  roi_method: "forehead"
+  roi_types:
+    - "forehead"
+    - "cheek_left"
+    - "cheek_right"
+  
+# Signal Processing Settings
+signal_processing:
+  algorithms:
+    - "chrom"
+    - "pos"
+    - "green_channel"
+  
+  filters:
+    bandpass_low: 0.5    # Hz (30 BPM)
+    bandpass_high: 3.5   # Hz (210 BPM)
+    filter_order: 4
+  
+  detrending: "savgol"
+  detrending_window: 31
+
+# Model Settings
+model:
+  input_shape:
+    - 300
+    - 3
+  lstm_units: 128
+  transformer_heads: 4
+  transformer_layers: 2
+  dropout_rate: 0.3
+  l2_regularization: 0.0001
+
+# Training Settings
+training:
+  batch_size: 32
+  epochs: 150
+  learning_rate: 0.001
+  warmup_steps: 500
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  early_stopping_patience: 15
+  validation_frequency: 1
+  use_mixed_precision: true
+  data_augmentation: true
+  augmentation_intensity: 0.1
+
+# Inference Settings
+inference:
+  model_path: "models/rppg_model.h5"
+  confidence_threshold: 0.7
+  smoothing_window: 5
+  realtime_window: 300
+  realtime_step: 30
+  min_quality: 0.20
+  min_fft_confidence: 0.25
+  ml_fft_hard_reject: false
+  max_ml_fft_diff_reject: 45.0
+
+# Output Settings
+output:
+  graphs_path: "graphs"
+  logs_path: "logs"
+  models_path: "models"
+  reports_path: "outputs"
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/system.log"
+
+# Performance Settings
+performance:
+  use_gpu: true
+  num_workers: 4
+  prefetch_buffer_size: 10
+  cache_processed_data: true
+  max_memory_percent: 0.8
